@@ -7,7 +7,7 @@ description: Discover what Datadog really costs for a 200-host Kubernetes enviro
 
 > **Affiliate disclosure:** The DigitalOcean and Vultr links marked “affiliate” in the hosting section are referral links. If you sign up through them, we may earn a commission at no additional cost to you. Datadog links are direct, and our technical opinions remain our own.
 
-Datadog's pricing page starts at $15 per host per month. Real bills rarely look like that number, because Datadog pricing is a set of separate meters: infrastructure hosts, APM hosts, log ingestion, log indexing by retention period, containers, custom metrics, and every add-on product.
+Datadog's pricing page lists Infrastructure Monitoring Pro from $15 per host per month, billed annually ($18 on-demand). That is the starting price for one product, not for Datadog as a whole, and real bills rarely look like it, because Datadog pricing is a set of separate meters: infrastructure hosts, APM hosts, log ingestion, log indexing by retention period, containers, custom metrics, and every add-on product.
 
 This guide builds a realistic monitoring cost for a 200-host Kubernetes platform from Datadog's published list prices. It shows the arithmetic for infrastructure and APM, explains why log ingestion and log indexing are billed separately, and compares annual with month-to-month billing. It then covers the billing rules that inflate invoices, how to cut costs without migrating, and when a self-hosted Grafana, Loki, and Prometheus stack is a reasonable alternative, and when it isn't.
 
@@ -79,7 +79,7 @@ The same usage priced in all three billing modes:
 
 Month-to-month billing costs about 18% more than annual billing for this workload, and on-demand about 21% more. Log ingestion is the only line that doesn't change.
 
-The annual rate requires a commitment, and usage above it is not free. For indexed logs, Datadog's [log billing documentation](https://docs.datadoghq.com/account_management/billing/log_management/) states that usage above the monthly commitment is charged with a 50% premium. For other products, the overage rate is set by your contract. Commit too high and you pay for capacity you don't use; commit too low and the overage is billed at a higher rate.
+The annual rate requires a commitment. What a commitment includes, and how usage above it is billed, is set product by product in your contract; the Subscription Details section of your Datadog plan settings shows the contract and on-demand price for each committed product. Datadog's [log billing documentation](https://docs.datadoghq.com/account_management/billing/log_management/) documents one specific rule: indexed log events above the monthly commitment are charged with a 50% premium. Don't assume that premium applies to hosts, APM, or other products. Commit too high and you pay for capacity you don't use; commit too low and you pay whatever overage rate your contract sets.
 
 ## Additional costs and billing considerations
 
@@ -109,17 +109,17 @@ Infrastructure Pro includes 5 containers per host (Enterprise includes 10). The 
 
 200 Pro hosts give an allotment of 1,000 containers. A Kubernetes node often runs more than 5 application containers. As an illustration, if the cluster averages 15 billable containers per node:
 
-| | Calculation | Monthly cost |
+| Cost item | Calculation | Monthly cost |
 |---|---|---:|
-| Containers above allotment | 3,000 − 1,000 = 2,000 | |
-| Prepaid (annual or month-to-month) | 2,000 × $1 | $2,000 |
-| On-demand | 2,000 × 730 hours × $0.002 | $2,920 |
+| Billable containers above allotment | 200 × 15 = 3,000 average, minus 1,000 included = 2,000 | Not billed on its own |
+| Prepaid containers (annual or month-to-month) | 2,000 × $1 per container | $2,000 |
+| On-demand containers | 2,000 × 730 hours × $0.002 per container-hour | $2,920 |
 
 The 15-per-node figure is an assumption, not a benchmark. Measure your own average container count before modeling this, because in a dense cluster this line can rival the APM bill.
 
 ### Custom metrics
 
-Infrastructure Pro includes 100 custom metrics per host (Enterprise includes 200), pooled across the account. A custom metric is a unique combination of metric name and tag values, and the billable count is the monthly average of the hourly count, per the [custom metrics billing documentation](https://docs.datadoghq.com/account_management/billing/custom_metrics/). The price list shows $5 per additional 100 custom metrics; the documentation says overage follows your contract.
+Infrastructure Pro includes 100 custom metrics per host (Enterprise includes 200), pooled across the account. Datadog identifies a custom metric by the unique combination of its metric name and tag values, including the host tag. The same metric with the same tags reported from two hosts therefore counts as two custom metrics, and every new tag value adds another. The billable count is the monthly average of the hourly count, per the [custom metrics billing documentation](https://docs.datadoghq.com/account_management/billing/custom_metrics/). The price list shows $5 per additional 100 custom metrics; the documentation says overage follows your contract.
 
 200 Pro hosts give 20,000 custom metrics. One tag with unbounded values, such as a user ID or request ID, can exceed that on its own. For example, 10,000 custom metrics above the allotment would cost 100 × $5 = **$500 per month** at list price.
 
@@ -220,6 +220,7 @@ Index 40% fewer log events (500 million down to 300 million) and remove tracing 
 - APM: 20 × $31 = **$620 per month saved**
 - Effort: about 40 hours once; no new infrastructure; low risk
 - **Net: about $960 per month saved, roughly $4,000 of one-time effort**
+- **Payback:** $4,000 ÷ $960 per month ≈ **4.2 months**
 
 ### Option B: Move logs to a self-hosted Loki stack
 
@@ -233,7 +234,7 @@ This changes quickly with scale. At 10 times the log volume, the Datadog log lin
 
 ### Option C: Hybrid, keeping Datadog APM
 
-Move metrics to Prometheus and logs to Loki, and keep Datadog APM for tracing. Without Datadog Infrastructure Monitoring, APM moves to standalone pricing at $36 per host (annual).
+Move metrics to Prometheus and logs to Loki, and keep Datadog APM for tracing. Without Datadog Infrastructure Monitoring, APM moves to standalone pricing, which Datadog's [pricing FAQ](https://www.datadoghq.com/pricing/) lists at $36 per host per month, billed annually.
 
 - Datadog after migration: 80 × $36 = $2,880 per month, down from $6,630
 - Vendor reduction: $3,750 per month
