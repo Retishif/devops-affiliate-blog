@@ -3,6 +3,8 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   title: 'Cloud Native Craft',
   description: 'Practical infrastructure, Terraform, CI/CD, and observability guides for DevOps engineers.',
+  // Cloudflare Pages redirects /page.html to /page, so link and list the final URLs.
+  cleanUrls: true,
   ignoreDeadLinks: true,
   srcExclude: ['business/**', 'blueprints/**', 'README.md'],
   markdown: {
