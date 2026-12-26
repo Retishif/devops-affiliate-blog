@@ -8,6 +8,7 @@ Source for [cloudnativecraft.com](https://cloudnativecraft.com): engineering gui
 | [Migrating from HCP Terraform to GitLab CI](https://cloudnativecraft.com/migrating-hcp-terraform-to-gitlab-ci) | State, workspace, and variable migration with verification and rollback |
 | [Datadog alternative with Grafana, Loki, and Prometheus](https://cloudnativecraft.com/datadog-alternative-grafana-loki-prometheus) | Self-hosted observability stack and trade-offs |
 | [What Datadog costs at scale](https://cloudnativecraft.com/datadog-cost-at-scale) | Cost model for host, log, and custom-metric pricing |
+| [Datadog cost calculator](https://cloudnativecraft.com/datadog-cost-calculator) | Interactive bill estimate, with optimize, self-host, and hybrid comparisons |
 
 ## Repository layout
 
@@ -16,7 +17,9 @@ Source for [cloudnativecraft.com](https://cloudnativecraft.com): engineering gui
 ├── *.md                          # Site pages and guides (VitePress, one file per URL)
 ├── index.md                      # Home page
 ├── .vitepress/
-│   └── config.mjs                # Site config: nav, sidebar, sitemap, link rules
+│   ├── config.mjs                # Site config: nav, sidebar, sitemap, link rules
+│   └── theme/                    # Default theme plus custom Vue components
+│       └── components/           # DatadogCostCalculator.vue (list prices in PRICES)
 ├── public/                       # Static files copied as-is (robots.txt, ...)
 ├── blueprints/
 │   └── gitlab-terraform/         # Copy-paste pipeline from the Terraform guides

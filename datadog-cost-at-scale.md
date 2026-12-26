@@ -15,6 +15,10 @@ This guide builds a realistic monitoring cost for a 200-host Kubernetes platform
 All prices are Datadog's public US list prices in USD, taken from the [Datadog price list](https://www.datadoghq.com/pricing/list/) and the [Datadog billing documentation](https://docs.datadoghq.com/account_management/billing/) on 7 December 2026. Prices change, and negotiated contracts often differ from list price. The scenario is a composite, not a specific customer. See [Sources and pricing methodology](#sources-and-pricing-methodology) for the assumptions.
 :::
 
+::: tip Estimate your own bill
+The 200-host scenario below comes to **$6,630 per month** on annual billing, or $7,800 month-to-month. Enter your own usage in the [Datadog cost calculator](/datadog-cost-calculator) to see your number.
+:::
+
 ## Contents
 
 - [How Datadog pricing works](#how-datadog-pricing-works)

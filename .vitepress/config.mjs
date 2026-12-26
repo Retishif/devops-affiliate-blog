@@ -63,6 +63,10 @@ export default defineConfig({
           {
             text: 'How Much Does Datadog Really Cost at Scale?',
             link: '/datadog-cost-at-scale'
+          },
+          {
+            text: 'Datadog Cost Calculator',
+            link: '/datadog-cost-calculator'
           }
         ]
       },

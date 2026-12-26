@@ -998,3 +998,4 @@ doesn't, a managed service may be cheaper in practice.
 ## Related
 
 - [How Much Does Datadog Really Cost at Scale?](/datadog-cost-at-scale): a worked cost model for estimating what you could save before migrating.
+- [Datadog Cost Calculator](/datadog-cost-calculator): estimate your own bill and compare optimizing Datadog with self-hosting.

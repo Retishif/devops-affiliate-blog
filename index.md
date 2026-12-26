@@ -28,6 +28,10 @@ features:
     details: A worked cost model of a 200-host Datadog bill, the charges that inflate it, and when self-hosting actually saves money.
     link: /datadog-cost-at-scale
     linkText: Read the guide
+  - title: Datadog Cost Calculator
+    details: Estimate your own monthly bill from hosts, APM, logs, containers, and custom metrics, then compare ways to cut it.
+    link: /datadog-cost-calculator
+    linkText: Open the calculator
 ---
 
 ## Start with a guide
